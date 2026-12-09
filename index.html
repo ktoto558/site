@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>miwkiee — Ссылки</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #07080f;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .bg-glow {
+            position: fixed;
+            top: -15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(165, 180, 252, 0.18) 0%, rgba(139, 92, 246, 0.07) 45%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .stars {
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1.5px 1.5px at 75% 20%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.45), transparent),
+                radial-gradient(2px 2px at 15% 80%, rgba(199,210,254,0.65), transparent),
+                radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.6), transparent);
+            background-size: 350px 350px;
+            animation: drift 60s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes drift {
+            from { transform: translateY(0); }
+            to { transform: translateY(-350px); }
+        }
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            background: rgba(17, 20, 34, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 36px 26px 28px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 30px rgba(129, 140, 248, 0.12);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .avatar-wrapper {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 18px;
+        }
+        .avatar-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e0e7ff, #818cf8, #c084fc);
+            z-index: -1;
+            filter: blur(6px);
+            opacity: 0.8;
+        }
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 20%;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            background-color: #16192b;
+        }
+        .nickname {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #c7d2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+        .tagline {
+            display: inline-block;
+            font-size: 13px;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 28px;
+        }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 15px 20px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+        .arrow {
+            opacity: 0.4;
+            font-size: 18px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.01);
+        }
+        .btn:hover .arrow {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+        .btn-donate {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.35);
+            animation: pulseGlow 3s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 8px 25px rgba(249, 115, 22, 0.35); }
+            50% { box-shadow: 0 8px 35px rgba(249, 115, 22, 0.6); }
+        }
+        .btn-twitch:hover {
+            background: rgba(145, 70, 255, 0.22);
+            border-color: #9146FF;
+            box-shadow: 0 8px 24px rgba(145, 70, 255, 0.3);
+        }
+        .btn-twitch svg { color: #a970ff; }
+        .btn-youtube:hover {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff3333;
+            box-shadow: 0 8px 24px rgba(255, 0, 0, 0.28);
+        }
+        .btn-youtube svg { color: #ff4d4d; }
+        .btn-telegram:hover {
+            background: rgba(36, 161, 222, 0.22);
+            border-color: #24A1DE;
+            box-shadow: 0 8px 24px rgba(36, 161, 222, 0.3);
+        }
+        .btn-telegram svg { color: #38bdf8; }
+        .quote {
+            margin-top: 26px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="stars"></div>
+<div class="card">
+    <div class="avatar-wrapper">
+        <img src="avatar.jpg" alt="miwkiee" class="avatar">
+    </div>
+    <h1 class="nickname">miwkiee</h1>
+    <div class="tagline">стримы • видео • лайв</div>
+    <div class="links">
+        <a href="https://www.donationalerts.com/r/miwkie1" target="_blank" rel="noopener noreferrer" class="btn btn-donate">
+            <div class="btn-left">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>Поддержать донатом</span>
+            </div>
+            <span class="arrow">→</span>
+        </a>
+        <a href="https://www.twitch.tv/miwkiee1" target="_blank" rel="noopener noreferrer" class="btn btn-twitch">
+            <div class="btn-left">
+                <svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+                <span>Twitch</span>
+            </div>
+            <span class="arrow">→</span>
+        </a>
+        <a href="https://www.youtube.com/@miwkiee1" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
+            <div class="btn-left">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>YouTube</span>
+            </div>
+            <span class="arrow">→</span>
+        </a>
+        <a href="https://t.me/miwkieee" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+            <div class="btn-left">
+                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <span>Telegram канал</span>
+            </div>
+            <span class="arrow">→</span>
+        </a>
+    </div>
