@@ -1,241 +1,140 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>miwkiee — Ссылки</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        body {
-            background-color: #07080f;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            overflow-x: hidden;
-            position: relative;
-        }
-        .bg-glow {
-            position: fixed;
-            top: -15%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(165, 180, 252, 0.18) 0%, rgba(139, 92, 246, 0.07) 45%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .stars {
-            position: fixed;
-            inset: 0;
-            background-image:
-                radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.75), transparent),
-                radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.5), transparent),
-                radial-gradient(1.5px 1.5px at 75% 20%, rgba(255,255,255,0.85), transparent),
-                radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.45), transparent),
-                radial-gradient(2px 2px at 15% 80%, rgba(199,210,254,0.65), transparent),
-                radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.6), transparent);
-            background-size: 350px 350px;
-            animation: drift 60s linear infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
-        @keyframes drift {
-            from { transform: translateY(0); }
-            to { transform: translateY(-350px); }
-        }
-        .card {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 420px;
-            background: rgba(17, 20, 34, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 28px;
-            padding: 36px 26px 28px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 30px rgba(129, 140, 248, 0.12);
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(25px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .avatar-wrapper {
-            position: relative;
-            width: 112px;
-            height: 112px;
-            margin: 0 auto 18px;
-        }
-        .avatar-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #e0e7ff, #818cf8, #c084fc);
-            z-index: -1;
-            filter: blur(6px);
-            opacity: 0.8;
-        }
-        .avatar {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center 20%;
-            border: 2px solid rgba(255, 255, 255, 0.85);
-            background-color: #16192b;
-        }
-        .nickname {
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            background: linear-gradient(to right, #ffffff, #c7d2fe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 6px;
-        }
-        .tagline {
-            display: inline-block;
-            font-size: 13px;
-            color: #94a3b8;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 28px;
-        }
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-        .btn {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 16px;
-            padding: 15px 20px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .btn-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        .btn svg {
-            width: 22px;
-            height: 22px;
-            fill: currentColor;
-            flex-shrink: 0;
-        }
-        .arrow {
-            opacity: 0.4;
-            font-size: 18px;
-            transition: transform 0.25s ease, opacity 0.25s ease;
-        }
-        .btn:hover {
-            transform: translateY(-3px) scale(1.01);
-        }
-        .btn:hover .arrow {
-            opacity: 1;
-            transform: translateX(4px);
-        }
-        .btn-donate {
-            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.35);
-            animation: pulseGlow 3s infinite;
-        }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 8px 25px rgba(249, 115, 22, 0.35); }
-            50% { box-shadow: 0 8px 35px rgba(249, 115, 22, 0.6); }
-        }
-        .btn-twitch:hover {
-            background: rgba(145, 70, 255, 0.22);
-            border-color: #9146FF;
-            box-shadow: 0 8px 24px rgba(145, 70, 255, 0.3);
-        }
-        .btn-twitch svg { color: #a970ff; }
-        .btn-youtube:hover {
-            background: rgba(255, 0, 0, 0.2);
-            border-color: #ff3333;
-            box-shadow: 0 8px 24px rgba(255, 0, 0, 0.28);
-        }
-        .btn-youtube svg { color: #ff4d4d; }
-        .btn-telegram:hover {
-            background: rgba(36, 161, 222, 0.22);
-            border-color: #24A1DE;
-            box-shadow: 0 8px 24px rgba(36, 161, 222, 0.3);
-        }
-        .btn-telegram svg { color: #38bdf8; }
-        .quote {
-            margin-top: 26px;
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.3);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>miwkiee — Ссылки</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#07080f radial-gradient(circle at 50% 0%,rgba(165,180,252,.2) 0%,rgba(139,92,246,.07) 45%,#07080f 80%);color:#fff;min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:20px 14px}
+.card{width:100%;max-width:420px;background:rgba(17,20,34,.8);border:1px solid rgba(255,255,255,.12);box-shadow:0 25px 60px rgba(0,0,0,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:26px;padding:28px 18px 22px;text-align:center}
+.avatar-wrap{position:relative;width:104px;height:104px;margin:0 auto 14px}
+.avatar-wrap::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:linear-gradient(135deg,#e0e7ff,#818cf8,#c084fc);z-index:-1;filter:blur(6px);opacity:.85}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid rgba(255,255,255,.85);background:#16192b}
+h1{font-size:26px;font-weight:800;margin-bottom:6px;background:linear-gradient(to right,#fff,#c7d2fe);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tagline{display:inline-block;font-size:13px;color:#94a3b8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.stats{display:flex;justify-content:center;gap:10px;margin-bottom:20px}
+.stat-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;font-size:13.5px;font-weight:600;padding:8px 16px;border-radius:999px;user-select:none}
+.like-btn{background:rgba(244,63,94,.15);border-color:rgba(244,63,94,.35);color:#fda4af;cursor:pointer}
+.like-btn.liked{background:linear-gradient(135deg,#f43f5e,#e11d48);border-color:#fb7185;color:#fff;box-shadow:0 4px 16px rgba(244,63,94,.4)}
+.links{display:flex;flex-direction:column;gap:11px}
+.btn{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:#fff;font-weight:600;font-size:15.5px;padding:15px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
+.btn-left{display:flex;align-items:center;gap:12px}
+.btn svg{width:21px;height:21px;fill:currentColor;flex-shrink:0}
+.btn-donate{background:linear-gradient(135deg,#f97316,#ea580c);border-color:rgba(255,255,255,.25);box-shadow:0 8px 25px rgba(249,115,22,.35)}
+.btn-twitch svg{color:#a970ff}
+.btn-youtube svg{color:#ff4d4d}
+.btn-telegram svg{color:#38bdf8}
+.wall{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);text-align:left}
+.wall-title{font-size:15px;font-weight:700;color:#e2e8f0;margin-bottom:12px;text-align:center}
+.wall-form{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.wall-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 14px;color:#fff;font-size:14px;outline:none}
+.wall-input:focus{border-color:#818cf8}
+.sub-btn{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-radius:12px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;text-align:center;user-select:none}
+.msg-list{display:flex;flex-direction:column;gap:9px;max-height:260px;overflow-y:auto}
+.msg-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 13px}
+.msg-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.msg-author{font-weight:700;color:#a5b4fc}
+.msg-time{color:#64748b}
+.msg-text{font-size:13.5px;color:#e2e8f0;line-height:1.4;word-break:break-word}
+.quote{margin-top:22px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);text-align:center}
+</style>
 </head>
 <body>
-<div class="bg-glow"></div>
-<div class="stars"></div>
 <div class="card">
-    <div class="avatar-wrapper">
-        <img src="avatar.jpg" alt="miwkiee" class="avatar">
-    </div>
-    <h1 class="nickname">miwkiee</h1>
+    <div class="avatar-wrap"><img src="avatar.jpg" alt="miwkiee" class="avatar"></div>
+    <h1>miwkiee</h1>
     <div class="tagline">стримы • видео • лайв</div>
-    <div class="links">
-        <a href="https://www.donationalerts.com/r/miwkie1" target="_blank" rel="noopener noreferrer" class="btn btn-donate">
-            <div class="btn-left">
-                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                <span>Поддержать донатом</span>
-            </div>
-            <span class="arrow">→</span>
-        </a>
-        <a href="https://www.twitch.tv/miwkiee1" target="_blank" rel="noopener noreferrer" class="btn btn-twitch">
-            <div class="btn-left">
-                <svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
-                <span>Twitch</span>
-            </div>
-            <span class="arrow">→</span>
-        </a>
-        <a href="https://www.youtube.com/@miwkiee1" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
-            <div class="btn-left">
-                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                <span>YouTube</span>
-            </div>
-            <span class="arrow">→</span>
-        </a>
-        <a href="https://t.me/miwkieee" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
-            <div class="btn-left">
-                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                <span>Telegram канал</span>
-            </div>
-            <span class="arrow">→</span>
-        </a>
+    <div class="stats">
+        <div class="stat-pill">👁️ <span id="vc">1</span></div>
+        <div class="stat-pill like-btn" id="lb">❤️ <span id="lc">0</span></div>
     </div>
+    <div class="links">
+        <a id="d-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-donate"><span class="btn-left"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Поддержать донатом</span><span>→</span></a>
+        <a id="tw-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-twitch"><span class="btn-left"><svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>Twitch</span><span>→</span></a>
+        <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-youtube"><span class="btn-left"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</span><span>→</span></a>
+        <a id="tg-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-telegram"><span class="btn-left"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram канал</span><span>→</span></a>
+    </div>
+    <div class="wall">
+        <div class="wall-title">💬 Комментарии</div>
+        <div class="wall-form" id="w-form">
+            <input type="text" id="wn" class="wall-input" placeholder="Твой никнейм (закрепится за тобой)" maxlength="25">
+            <input type="text" id="wm" class="wall-input" placeholder="Напиши комментарий..." maxlength="250">
+            <div class="sub-btn" id="w-send">Отправить</div>
+        </div>
+        <div class="msg-list" id="ml"><div style="text-align:center;color:#64748b;font-size:13px">Пока нет комментариев. Будь первым!</div></div>
+    </div>
+    <p class="quote">social media killed romance</p>
+</div>
+<script>
+(function(){
+    var s='https://',g=function(i){return document.getElementById(i)};
+    g('d-link').href=s+['www.donationalerts','com/r/miwkie1'].join('.');
+    g('tw-link').href=s+['www.twitch','tv/miwkiee1'].join('.');
+    g('yt-link').href=s+['www.youtube','com/@miwkiee1'].join('.');
+    g('tg-link').href=s+['t','me/miwkieee'].join('.');
+    var vc=g('vc'),lc=g('lc'),lb=g('lb'),seen=localStorage.getItem('m_vis')==='1',lv=parseInt(localStorage.getItem('mv')||'1',10);
+    vc.textContent=lv;
+    var lk=localStorage.getItem('ml')==='1',ll=parseInt(localStorage.getItem('mlc')||(lk?'1':'0'),10);
+    if(lk)lb.classList.add('liked');
+    lc.textContent=ll;
+    var api=s+['abacus','jasoncameron','dev'].join('.');
+    fetch(api+(seen?'/get/miwkiee_u/views':'/hit/miwkiee_u/views')).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){var v=Math.max(d.value,1);vc.textContent=v;localStorage.setItem('mv',v)}}).catch(function(){});
+    if(!seen)localStorage.setItem('m_vis','1');
+    fetch(api+'/get/miwkiee_u/likes').then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){var l=Math.max(d.value,lk?1:0);lc.textContent=l;localStorage.setItem('mlc',l)}}).catch(function(){});
+    var busy=false;
+    lb.onclick=function(){
+        if(busy)return;busy=true;setTimeout(function(){busy=false},500);
+        var cur=parseInt(lc.textContent,10)||0;
+        if(!lk){lk=true;cur+=1;lb.classList.add('liked');localStorage.setItem('ml','1');localStorage.setItem('mlc',cur);lc.textContent=cur;fetch(api+'/hit/miwkiee_u/likes').catch(function(){})}
+        else{lk=false;cur=Math.max(0,cur-1);lb.classList.remove('liked');localStorage.setItem('ml','0');localStorage.setItem('mlc',cur);lc.textContent=cur;fetch(api+'/update/miwkiee_u/likes?value='+cur).catch(function(){})}
+    };
+    var sn=localStorage.getItem('m_nick'),sentCount=parseInt(localStorage.getItem('m_sc')||'0',10),lastTime=0;
+    function lockNick(n){var inp=g('wn');inp.value=n;inp.readOnly=true;inp.style.opacity='0.65';inp.title='Ник закреплен за вашим устройством'}
+    if(sn)lockNick(sn);
+    if(sentCount>=3){g('w-form').innerHTML='<div style="text-align:center;color:#94a3b8;font-size:13px;padding:8px">Вы уже оставили максимум сообщений (3)</div>'}
+    var db=null,localArr=JSON.parse(localStorage.getItem('m_msgs')||'[]');
+    function draw(arr){
+        var list=g('ml');list.innerHTML='';
+        if(!arr.length){list.innerHTML='<div style="text-align:center;color:#64748b;font-size:13px">Пока нет комментариев. Будь первым!</div>';return}
+        arr.forEach(function(m){
+            var it=document.createElement('div'),hd=document.createElement('div'),au=document.createElement('span'),ti=document.createElement('span'),tx=document.createElement('div');
+            it.className='msg-item';hd.className='msg-head';au.className='msg-author';ti.className='msg-time';tx.className='msg-text';
+            au.textContent=m.nick||'Гость';ti.textContent=m.time||'';tx.textContent=m.text||'';
+            hd.appendChild(au);hd.appendChild(ti);it.appendChild(hd);it.appendChild(tx);list.appendChild(it);
+        });
+    }
+    draw(localArr);
+    if(g('w-send'))g('w-send').onclick=function(){
+        var nowMs=Date.now();
+        if(nowMs-lastTime<30000){g('w-send').textContent='Подожди 30 сек...';setTimeout(function(){if(g('w-send'))g('w-send').textContent='Отправить'},2000);return}
+        var nick=sn||g('wn').value.trim(),txt=g('wm').value.trim();
+        if(!nick){g('wn').style.borderColor='#f43f5e';return}
+        g('wn').style.borderColor='';
+        if(!txt)return;
+        if(!sn){sn=nick;localStorage.setItem('m_nick',sn);lockNick(sn)}
+        lastTime=nowMs;sentCount+=1;localStorage.setItem('m_sc',sentCount);
+        var d=new Date(),tm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+        var item={nick:sn,text:txt,time:tm};
+        localArr.unshift(item);localStorage.setItem('m_msgs',JSON.stringify(localArr));draw(localArr);
+        g('wm').value='';
+        if(sentCount>=3){g('w-form').innerHTML='<div style="text-align:center;color:#94a3b8;font-size:13px;padding:8px">Вы уже оставили максимум сообщений (3)</div>'}
+        if(db)db.collection('comments').add({nick:sn,text:txt,time:tm,ts:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){});
+    };
+    var cdn=s+['www.gstatic','com/firebasejs/10.12.0/'].join('.');
+    var s1=document.createElement('script');s1.src=cdn+'firebase-app-compat.js';
+    s1.onload=function(){
+        var s2=document.createElement('script');s2.src=cdn+'firebase-firestore-compat.js';
+        s2.onload=function(){
+            firebase.initializeApp({apiKey:'AIzaSyCHqUxgQLehlvqb-JLVXatp-_EjuiDpXXU',authDomain:['miwkiee-b783a','firebaseapp','com'].join('.'),projectId:'miwkiee-b783a'});
+            db=firebase.firestore();
+            db.collection('comments').orderBy('ts','desc').limit(30).onSnapshot(function(snap){
+                var arr=[];snap.forEach(function(doc){arr.push(doc.data())});
+                if(arr.length){localArr=arr;localStorage.setItem('m_msgs',JSON.stringify(arr));draw(arr)}
+            },function(){});
+        };document.head.appendChild(s2);
+    };document.head.appendChild(s1);
+})();
+</script>
+</body>
+</html>
